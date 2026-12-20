@@ -31762,10 +31762,10 @@ window.__ArNavHome = HomePage;
 </script>
 <script>/* Auto-scrolling rail. Moves a horizontal row at a gentle pace and loops without a jump
    (the row holds its products twice). hover mode: pauses while the cursor or keyboard focus
-   is on the row. touch mode: pauses on touch or swipe, resumes 3 seconds after the row stops moving.
+   is on the row. touch mode: pauses while a finger is on the row and carries on as soon as it lifts.
    Respects Reduce Motion. Returns a function that stops it. */
 function argAutoRail(el, opts) {
-  var speed = opts.speed || 28, resumeMs = opts.resume || 5000, touch = !!opts.touch;
+  var speed = opts.speed || 28, resumeMs = opts.resume != null ? opts.resume : 5000, touch = !!opts.touch;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var held = false, hover = false, focus = false, timer = null, raf = 0, last = 0, pos = el.scrollLeft;
   el.style.scrollBehavior = 'auto';
@@ -31832,7 +31832,7 @@ function argPatchProductRail() {
     React.useEffect(function () {
       if (!auto) return;
       var el = wrap.current && wrap.current.querySelector('.ar-hscroll');
-      return el ? argAutoRail(el, { touch: props.size === 'compact', speed: props.size === 'compact' ? 28 : 37, resume: props.size === 'compact' ? 3000 : 5000 }) : undefined;
+      return el ? argAutoRail(el, { touch: props.size === 'compact', speed: props.size === 'compact' ? 28 : 36, resume: props.size === 'compact' ? 0 : 5000 }) : undefined;
     }, [auto]);
     var kids = React.Children.toArray(props.children);
     if (auto) {
